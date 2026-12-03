@@ -45,6 +45,9 @@
       -webkit-backdrop-filter: blur(22px);
       animation: arrive .9s cubic-bezier(.2,.8,.2,1) both;
     }
+    .nav { position: fixed; z-index: 2; top: 24px; left: 50%; transform: translateX(-50%); display: flex; gap: 6px; padding: 6px; border: 1px solid var(--line); border-radius: 999px; background: rgba(16,20,38,.55); backdrop-filter: blur(16px); }
+    .nav a { padding: 9px 15px; border-radius: 999px; color: #c9cbe0; text-decoration: none; font-size: .88rem; transition: background .2s, color .2s; }
+    .nav a:hover, .nav a[aria-current="page"] { color: #fff; background: rgba(255,255,255,.12); }
     .eyebrow {
       display: inline-flex; align-items: center; gap: 9px;
       padding: 9px 14px; border: 1px solid var(--line); border-radius: 999px;
@@ -81,6 +84,9 @@
 <body>
   <div class="orb one" aria-hidden="true"></div>
   <div class="orb two" aria-hidden="true"></div>
+  <nav class="nav" aria-label="Main navigation">
+    <a href="helloworld.html" aria-current="page">Home</a><a href="about.html">About</a><a href="contact.html">Contact</a>
+  </nav>
   <main class="card">
     <div class="eyebrow"><span class="spark" aria-hidden="true"></span> A little something on the web</div>
     <h1>Hello,<span>world!</span></h1>
