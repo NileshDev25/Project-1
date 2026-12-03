@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#101426" />
+  <title>Hello, world!</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #f5f5fb;
+      --muted: #a9acc4;
+      --glass: rgba(255, 255, 255, .075);
+      --line: rgba(255, 255, 255, .15);
+    }
+    * { box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      padding: 24px;
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #101426;
+      background-image:
+        radial-gradient(ellipse at 18% 15%, rgba(90, 75, 220, .34), transparent 38%),
+        radial-gradient(ellipse at 85% 78%, rgba(0, 194, 190, .22), transparent 35%),
+        linear-gradient(135deg, #101426, #17152b 55%, #101d2d);
+    }
+    .orb { position: fixed; border-radius: 50%; filter: blur(1px); pointer-events: none; animation: drift 12s ease-in-out infinite alternate; }
+    .orb.one { width: 190px; height: 190px; top: 9%; right: 12%; background: radial-gradient(circle at 35% 30%, rgba(255,255,255,.42), rgba(139,111,255,.12) 35%, transparent 70%); }
+    .orb.two { width: 250px; height: 250px; bottom: 3%; left: 5%; background: radial-gradient(circle at 40% 35%, rgba(120,255,231,.22), rgba(22,159,171,.05) 48%, transparent 72%); animation-delay: -4s; }
+    .card {
+      position: relative;
+      width: min(100%, 740px);
+      padding: clamp(36px, 7vw, 72px);
+      text-align: center;
+      border: 1px solid var(--line);
+      border-radius: 32px;
+      background: linear-gradient(145deg, rgba(255,255,255,.12), rgba(255,255,255,.035));
+      box-shadow: 0 30px 100px rgba(0,0,0,.35), inset 0 1px rgba(255,255,255,.12);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      animation: arrive .9s cubic-bezier(.2,.8,.2,1) both;
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 9px;
+      padding: 9px 14px; border: 1px solid var(--line); border-radius: 999px;
+      color: #d5d6e8; background: rgba(255,255,255,.045);
+      font-size: 12px; font-weight: 650; letter-spacing: .13em; text-transform: uppercase;
+    }
+    .spark { width: 7px; height: 7px; border-radius: 50%; background: #75f3d2; box-shadow: 0 0 14px #75f3d2; }
+    h1 {
+      margin: 29px 0 16px;
+      font-size: clamp(3.3rem, 10vw, 6.8rem);
+      line-height: .98; letter-spacing: -.075em; font-weight: 780;
+    }
+    h1 span {
+      display: block;
+      color: transparent;
+      background: linear-gradient(100deg, #b7a6ff 5%, #7fe8e2 53%, #f3c9ff 95%);
+      background-clip: text; -webkit-background-clip: text;
+    }
+    p { max-width: 440px; margin: 0 auto; color: var(--muted); font-size: clamp(1rem, 2.5vw, 1.13rem); line-height: 1.75; }
+    button {
+      margin-top: 32px; padding: 13px 20px; border: 1px solid rgba(255,255,255,.24); border-radius: 14px;
+      color: #fff; font: inherit; font-size: .94rem; font-weight: 650; cursor: pointer;
+      background: linear-gradient(110deg, rgba(146,119,255,.42), rgba(80,210,201,.27));
+      box-shadow: 0 8px 28px rgba(65, 130, 180, .16); transition: transform .2s, border-color .2s, box-shadow .2s;
+    }
+    button:hover { transform: translateY(-2px); border-color: rgba(255,255,255,.45); box-shadow: 0 12px 34px rgba(65, 160, 190, .25); }
+    button:focus-visible { outline: 3px solid #8cefe0; outline-offset: 4px; }
+    .foot { margin-top: 42px; color: #777c99; font-size: .78rem; letter-spacing: .08em; }
+    @keyframes arrive { from { opacity: 0; transform: translateY(16px) scale(.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    @keyframes drift { to { transform: translate3d(18px, -20px, 0) scale(1.06); } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <div class="orb one" aria-hidden="true"></div>
+  <div class="orb two" aria-hidden="true"></div>
+  <main class="card">
+    <div class="eyebrow"><span class="spark" aria-hidden="true"></span> A little something on the web</div>
+    <h1>Hello,<span>world!</span></h1>
+    <p>A tiny page with a little extra sparkle. Here’s to new ideas, fresh starts, and whatever you build next.</p>
+    <button id="greet" type="button">Say hello ✨</button>
+    <div class="foot">MADE WITH HTML, CSS &amp; A LITTLE MAGIC</div>
+  </main>
+  <script>
+    const button = document.querySelector('#greet');
+    button.addEventListener('click', () => {
+      button.textContent = 'Hello right back! 👋';
+      button.setAttribute('aria-label', 'Hello right back');
+    });
+  </script>
+</body>
+</html>
